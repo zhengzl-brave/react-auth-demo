@@ -1,0 +1,21 @@
+.common-icon {
+	font-size: 20px;
+	--ant-control-height: 64px;
+}
+.layout-content {
+	margin: 0 16px;
+	padding: 24px;
+}
+.table-btn {
+	font-size: 14px;
+	cursor: pointer;
+	&.green {
+		color: #00a854;
+	}
+	&.red {
+		color: #ff3333;
+	}
+	&.blue {
+		color: #0066cc;
+	}
+}

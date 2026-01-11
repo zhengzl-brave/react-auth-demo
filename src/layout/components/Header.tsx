@@ -7,11 +7,20 @@ import {
 	SmileOutlined,
 } from '@ant-design/icons';
 import { Button, Tooltip } from 'antd';
-import { useAppStore } from '@/stores'
+import { useAppStore, useSystemStore } from '@/stores'
+import { useNavigate } from 'react-router-dom';
 
 const Header: React.FC = () => {
 	const { collapsed, toggleCollapsed } = useAppStore()
 	const [fullscreen, setFullscreen] = useState(false)
+	const { setLogout } = useSystemStore()
+	const navigate = useNavigate()
+
+	const onLogout = () => {
+		sessionStorage.removeItem('uerInfo')
+		setLogout()
+		navigate('/login')
+	}
 	return (
 		<div style={{ display: 'flex', alignItems: 'center', justifyContent: "space-between" }}>
 
@@ -28,7 +37,7 @@ const Header: React.FC = () => {
 					<Button type='text' icon={fullscreen ? <FullscreenExitOutlined /> : <FullscreenOutlined />} onClick={() => setFullscreen(!fullscreen)} className='common-icon' />
 				</Tooltip>
 				<div className='flex items-center !pr-[16px]'>
-					<Button type='text' icon={<SmileOutlined />} style={{ fontSize: '20px' }} />
+					<Button type='text' icon={<SmileOutlined />} style={{ fontSize: '20px' }} onClick={onLogout} />
 					<span>admin</span>
 				</div>
 			</div>

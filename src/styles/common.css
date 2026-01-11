@@ -19,3 +19,16 @@
 		color: #0066cc;
 	}
 }
+
+.login-wrap {
+	background: url('../assets/imgs/login-bg.jpg') no-repeat;
+	background-size: 100% 100%;
+}
+/* 只在真的溢出时显示 scrollbar */
+.ant-table-body {
+  overflow-y: auto !important;
+}
+/* 去掉 antd 预留的gutter */
+.ant-table-cell-scrollbar {
+  display: none !important;
+}

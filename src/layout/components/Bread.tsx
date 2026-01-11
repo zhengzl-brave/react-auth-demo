@@ -4,11 +4,11 @@ import { Breadcrumb } from 'antd';
 import type { IMenu } from "../helper";
 import { useLocation } from "react-router-dom";
 import { useMemo } from "react";
-interface Iprops {
-	menus: IMenu[]
-}
-const Bread: React.FC<Iprops> = ({ menus }) => {
+import { useSystemStore } from "@/stores";
+
+const Bread: React.FC = () => {
 	const location = useLocation()
+	const { menus } = useSystemStore()
 	const breads = useMemo(() => {
 		const currentPath = location.pathname
 		const menuMap = new Map<number, IMenu>()

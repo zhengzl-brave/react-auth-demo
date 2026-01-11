@@ -1,23 +1,23 @@
 import React, { useMemo } from 'react';
 import { Layout, Menu, type MenuProps } from 'antd';
 import ImgLogo from '@/assets/imgs/logo.png'
-import { useAppStore } from '@/stores'
-import { buildMenuTree, type IMenu } from '@/layout/helper'
+import { useAppStore, useSystemStore } from '@/stores'
+import { buildMenuTree } from '@/layout/helper'
 import { useNavigate } from 'react-router-dom';
 const { Sider } = Layout;
-
 type MenuItem = Required<MenuProps>['items'][number];
-interface Iprops {
-	menus: IMenu[]
-}
 
-const LeftMenu: React.FC<Iprops> = ({ menus }) => {
+
+const LeftMenu: React.FC = () => {
 	const { collapsed } = useAppStore()
 	const navigate = useNavigate()
+	const { menus } = useSystemStore()
 
 	const menuItems = useMemo(() => {
 		if (menus.length === 0) return [];
+		// 构建菜单树结构
 		const menuTree = buildMenuTree(menus)
+		// antd menus 格式
 		const antdItems = menuTree.map(item => ({
 			key: item.key,
 			label: item.label,
@@ -28,8 +28,8 @@ const LeftMenu: React.FC<Iprops> = ({ menus }) => {
 		return antdItems
 	}, [menus])
 
+	// 菜单点击
 	const handleSelect: MenuProps['onSelect'] = (e) => {
-		console.log(e)
 		navigate(e.key)
 	}
 
